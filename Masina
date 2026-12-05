@@ -1,0 +1,138 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+
+class Masina{
+
+private:
+const int serie;
+char* marca;
+float pret;
+static int masinivandute;
+int kilometriparcursi[12];
+int numarluni;
+
+public:
+
+Masina() : serie(0)
+{
+marca=nullptr;
+pret=0;
+numarluni=0;
+for(int i=0;i<numarluni;i++)
+kilometriparcursi[i]=0;
+
+
+
+}
+
+
+Masina(const int Serie,const char* Marca,float Pret, int KilometriParcusi[12], int NumarLuni) : serie(Serie)
+{
+  
+    marca=new char[strlen(Marca)+1];
+    strcpy(marca,Marca);
+    pret=Pret;
+    numarluni=NumarLuni;
+    for(int i=0;i<NumarLuni;i++)
+    {
+        kilometriparcursi[i]=KilometriParcusi[i];
+    }
+masinivandute++;
+}
+
+Masina(const Masina& m) : serie(m.serie)
+{
+
+   marca=new char[strlen(m.marca)+1];
+    strcpy(marca,m.marca);
+    pret=m.pret;
+    numarluni=m.numarluni;
+    for(int i=0;i<m.numarluni;i++)
+    {
+        kilometriparcursi[i]=m.kilometriparcursi[i];
+    }
+    masinivandute++;
+
+}
+
+
+
+Masina& operator=(const Masina& m)
+{
+
+    if(this!=&m){
+         delete[] marca;
+    marca=new char[strlen(m.marca)+1];
+    strcpy(marca,m.marca);
+    pret=m.pret;
+    numarluni=m.numarluni;
+    for(int i=0;i<m.numarluni;i++)
+    {
+        kilometriparcursi[i]=m.kilometriparcursi[i];
+    }
+    }
+    return *this;
+   
+    
+}
+
+
+
+friend ostream& operator<<(ostream& out,const Masina& m)
+{
+out<<m.serie;
+out<<m.marca;
+out<<m.pret;
+out<<m.numarluni;
+for(int i=0;i<m.numarluni;i++)
+{
+    out<<m.kilometriparcursi[i];
+}
+
+
+return out;
+
+    
+}
+
+
+
+
+~Masina()
+{
+delete[] marca;
+}
+};
+
+
+
+int Masina::masinivandute=0;
+
+
+
+int main()
+{
+Masina m1;
+cout<<"Masina 1" <<m1;
+
+int kmDacia[3] = {1200, 1500, 950};
+Masina m2(101,"Dacia",13500,kmDacia,3);
+cout<<"Masina 2"<<m2;
+
+int kmBmw[4] = {2000,2100,2200,2500};
+Masina m3(102,"Bmw",32000, kmBmw,4);
+cout<<"Masina 3" <<m3;
+
+Masina m4=m2;
+
+m1=m3;
+cout<<m1;
+
+
+    return 0;
+}
