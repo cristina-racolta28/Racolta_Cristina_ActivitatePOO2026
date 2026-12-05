@@ -1,0 +1,91 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+
+class Angajat{
+
+    private:
+unsigned const int cod;
+string nume;
+float salariu;
+int oreSuplimentare[12];
+int nrLuni;
+
+public:
+
+Angajat() : cod(0)
+{
+    nume="n/a";
+    salariu=0;
+    for(int i=0;i<12;i++)
+    oreSuplimentare[i]=0;
+    nrLuni=0;
+
+}
+
+Angajat(int Cod,string Nume,float Salariu, int OreSuplimentare[12],int NrLuni) :cod(Cod),nume(Nume)
+{
+    if(Salariu>0)
+    salariu=Salariu;
+    else salariu=0;
+    if(NrLuni>0){
+    nrLuni=NrLuni;
+    }
+    
+    else {nrLuni=0;
+  throw exception();
+    }
+for(int i=0;i<NrLuni;i++)
+{
+    if(OreSuplimentare>0)
+oreSuplimentare[i]=oreSuplimentare[i];
+
+
+}
+
+}
+Angajat(int Cod,string Nume,float Salariu) :cod(Cod),nume(Nume)
+{
+if(Salariu>0)
+    salariu=Salariu;
+    else salariu=0;
+
+}
+
+
+friend ostream& operator<<(ostream& out,const Angajat& a);
+
+
+
+
+};
+
+ostream& operator<<(ostream& out,const Angajat& a)
+{
+out<<a.cod;
+out<<a.nume;
+out<<a.salariu;
+out<<a.nrLuni;
+for(int i=0;i<12;i++)
+{
+    out<<a.oreSuplimentare[i];
+}
+
+return out;
+}
+
+
+int main()
+{
+
+int ore[]= {10,0,6,12};
+Angajat a1(120,"Costachescu",12000,ore,4);
+Angajat a2(121,"Ionescu",9000);
+cout<<a1<<a2;
+
+
+    return 0;
+}
