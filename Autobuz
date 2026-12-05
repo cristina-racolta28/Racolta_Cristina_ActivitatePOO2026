@@ -1,0 +1,170 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+enum ModelAutobuz {
+
+    Teodor, Suzuki, Duccati
+};
+
+class Autobuz {
+
+private:
+    static int nrAutobuze;
+    const int idAutobuz;
+    int capacitate;
+    int nrPersoaneImbarcate;
+    char* producator;
+    ModelAutobuz teobosu;
+
+
+public:
+
+    Autobuz() : idAutobuz(nrAutobuze++)
+    {
+        capacitate = 0;
+        if (nrPersoaneImbarcate <= capacitate)
+            nrPersoaneImbarcate = 0;
+        producator = new char[strlen("auto")+1];
+        strcpy(producator, "auto");
+        teobosu = Teodor;
+
+    }
+
+    Autobuz(int Capacitate, int NrPersoaneImbarcate, const char* Producator, ModelAutobuz TeoBosu) : idAutobuz(nrAutobuze++)
+    {
+        capacitate = Capacitate;
+        if (NrPersoaneImbarcate < capacitate)
+            nrPersoaneImbarcate = NrPersoaneImbarcate;
+        producator = new char[strlen(Producator) + 1];
+        strcpy(producator, Producator);
+        teobosu = TeoBosu;
+
+    }
+
+    Autobuz(const Autobuz& a) : idAutobuz(nrAutobuze++)
+    {
+        capacitate = a.capacitate;
+        if (a.nrPersoaneImbarcate < capacitate)
+            nrPersoaneImbarcate = a.nrPersoaneImbarcate;
+        producator = new char[strlen(a.producator) + 1];
+        strcpy(producator, a.producator);
+        teobosu = a.teobosu;
+    }
+
+    Autobuz& operator=(const Autobuz& a)
+    {
+        if (this != &a)
+        {
+            delete[] producator;
+
+            nrAutobuze = a.nrAutobuze;
+            capacitate = a.capacitate;
+            teobosu = a.teobosu;
+            if (a.nrPersoaneImbarcate < capacitate)
+                nrPersoaneImbarcate = a.nrPersoaneImbarcate;
+            producator = new char[strlen(a.producator) + 1];
+            strcpy(producator, a.producator);
+
+
+        }
+        return *this;
+
+
+    }
+
+    friend ostream& operator<<(ostream& out, const Autobuz& a)
+    {
+        out << a.nrAutobuze << endl;
+        out << a.idAutobuz << endl;
+        out << a.capacitate << endl;
+        out << a.nrPersoaneImbarcate << endl;
+        if(a.producator!=nullptr)
+        out << a.producator << endl;
+        out << a.teobosu << endl;
+        return out;
+    }
+
+    int getNumarLocuriLibere()
+    {
+        int NumarLocuriLibere = 0;
+        if (capacitate >= 0 && nrPersoaneImbarcate <= capacitate)
+            NumarLocuriLibere = capacitate - nrPersoaneImbarcate;
+        return NumarLocuriLibere;
+    }
+
+    int getCapacitate() const
+    {
+
+
+        return capacitate;
+    }
+
+    char* getProducator() const
+    {
+        char* copie = new char(strlen(producator) + 1);
+        strcpy(copie, producator);
+        return copie;
+
+    }
+
+    void setCapacitate(int Capacitate)
+    {
+        capacitate = Capacitate;
+    }
+
+    void setProducator(const char* Producator)
+    {
+         producator = new char[strlen(Producator) + 1];
+        strcpy(producator, Producator);
+
+    }
+
+
+
+    ~Autobuz()
+    {
+        if (producator != nullptr)
+            delete[] producator;
+    }
+
+
+
+
+};
+
+
+
+int Autobuz::nrAutobuze = 0;
+
+
+
+int main()
+{
+
+    Autobuz a;
+    cout << a;
+    
+    Autobuz a1(1000, 42, "Teodor", Suzuki);
+    Autobuz a2 = a1;
+    Autobuz a3;
+    a3 = a2;
+    cout << a1;
+    cout << endl;
+    cout << a2;
+    cout << endl;
+    cout << a3;
+    a1.getCapacitate();
+    cout << endl;
+    a2.setCapacitate(55);
+    cout << a2.getCapacitate();
+
+    a1.setProducator("Bos");
+   cout<< a1.getProducator()<<endl;
+   cout<<a2.getNumarLocuriLibere();
+   
+
+
+}
